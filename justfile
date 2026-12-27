@@ -24,7 +24,7 @@ fmt:
 # Build mpns in the deploy profile and install it on this PC (kept-releases stack when tpm is on PATH)
 install:
     cargo build --profile deploy --locked -p mpn_schemes_cli
-    if command -v tpm >/dev/null; then tpm install target/deploy/mpns; else cargo install --locked --force --path mpn_schemes_cli; fi
+    cargo install --locked --force --path mpn_schemes_cli
 
 # Bring this PC up to main
 deploy: install
