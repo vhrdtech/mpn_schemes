@@ -19,7 +19,7 @@ is planned, with stable IDs per area (`LANG-3`, `CODE-2`, `DATA-5`, ...).
 - **Name IDs with a short slug when talking to the user**: `LANG-2 availability-rows`, never a bare `LANG-2`.
   Commit messages, CHANGELOG and code `TODO`s keep the bare ID.
 - **Update it in the same commit** as the code or data: mark items ✅/🚧/🐛 with a pointer, add bugs you find but
-  don't fix (the next free ID comes from `tpm work claim AREA` while other sessions run), move obsolete items to
+  don't fix (the next free ID comes from `perch id AREA` while other sessions run), move obsolete items to
   *Dropped and superseded*. Never renumber or reuse IDs.
 - Don't track status anywhere else. Code `TODO`s that matter reference an ID: `// TODO(LANG-4): ...`.
 
@@ -29,7 +29,7 @@ is planned, with stable IDs per area (`LANG-3`, `CODE-2`, `DATA-5`, ...).
   `### Breaking changes`, `### Added`, `### Changed`, `### Fixed`, `### Removed`, with the ID in parentheses.
 - Always record: a changed scheme language (a file that loaded before and no longer does, or means something else),
   a scheme whose `version` was raised and what changed in its meaning, a new family, changed cargo features.
-- Work commits never touch the version; `tpm land` writes it.
+- Work commits never touch the version; `perch release` writes it.
 
 ## Scheme files are data that real decisions depend on
 
@@ -91,4 +91,4 @@ Before declaring a change done: build, clippy without warnings, fmt, tests.
 
 Conventional Commits with a scope: `feat(lang): ...`, `fix(parse): ...`, `data(murata): ...`, `feat(cli): ...`,
 `test: ...`, `docs: ...`. Short imperative summary, blank line, body with what and why, feature IDs referenced.
-Work happens on a session branch (`tpm work new SLUG`); `tpm land` puts it on main.
+Work happens on a session branch (`perch new SLUG`); the session pushes it and says `herd ready`; the driver lands it.
